@@ -15,6 +15,8 @@ def test_generate(
     python_version: str = "3.13",
     with_agent: bool = False,
     with_publish: bool = False,
+    npm_oidc: bool = False,
+    pypi_token: bool = False,
 ) -> Path:
     """通过已安装的 CLI 生成矩阵项目。"""
     config = {
@@ -46,6 +48,10 @@ def test_generate(
             command.append("--with-agent")
         if with_publish:
             command.append("--with-publish")
+        if npm_oidc:
+            command.append("--npm-oidc")
+        if pypi_token:
+            command.append("--pypi-token")
         subprocess.run(command, check=True)
     return dst
 
@@ -57,7 +63,18 @@ def main():
     python_version = sys.argv[4] if len(sys.argv) > 4 else "3.13"
     with_agent = len(sys.argv) > 5 and sys.argv[5].lower() == "true"
     with_publish = len(sys.argv) > 6 and sys.argv[6].lower() == "true"
-    dst = test_generate(language, add_api, has_frontend, python_version, with_agent, with_publish)
+    npm_oidc = len(sys.argv) > 7 and sys.argv[7].lower() == "true"
+    pypi_token = len(sys.argv) > 8 and sys.argv[8].lower() == "true"
+    dst = test_generate(
+        language,
+        add_api,
+        has_frontend,
+        python_version,
+        with_agent,
+        with_publish,
+        npm_oidc,
+        pypi_token,
+    )
     print(f"OK:{dst}")
 
 

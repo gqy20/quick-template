@@ -100,6 +100,11 @@ jobs:
             with-frontend: true
             publish: true
             agent: true
+          - language: python
+            with-api: false
+            with-frontend: false
+            publish: true
+            pypi-token: true
           - language: golang
             with-api: true
             with-frontend: false
@@ -120,6 +125,11 @@ jobs:
             with-api: true
             with-frontend: true
             publish: true
+          - language: typescript
+            with-api: false
+            with-frontend: false
+            publish: true
+            npm-oidc: true
           # 最旧的受支持 Python 版本单独验证一次
           - language: python
             with-api: true
@@ -166,7 +176,7 @@ jobs:
       - name: 使用 quick-template CLI 生成项目
         id: generate
         run: |
-          OUTPUT=$(uv run scripts/test_template.py "${{ matrix.language }}" "${{ matrix.with-api }}" "${{ matrix.with-frontend }}" "${{ matrix['python-version'] || '3.13' }}" "${{ matrix.agent || false }}" "${{ matrix.publish || false }}")
+          OUTPUT=$(uv run scripts/test_template.py "${{ matrix.language }}" "${{ matrix.with-api }}" "${{ matrix.with-frontend }}" "${{ matrix['python-version'] || '3.13' }}" "${{ matrix.agent || false }}" "${{ matrix.publish || false }}" "${{ matrix['npm-oidc'] || false }}" "${{ matrix['pypi-token'] || false }}")
           echo "$OUTPUT"
           DST_DIR=$(echo "$OUTPUT" | grep "^OK:" | cut -d: -f2-)
           echo "dst_dir=$DST_DIR" >> "$GITHUB_OUTPUT"

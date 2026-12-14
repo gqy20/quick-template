@@ -58,15 +58,31 @@ jobs:
           name: packages
           path: dist/
 {{#if language == 'python'}}
+{{#if pypi_token}}
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "{{ python_version }}"
+      - run: uvx twine upload dist/*
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+{{#else}}
       - uses: pypa/gh-action-pypi-publish@release/v1
+{{#endif}}
 {{#else}}
       - uses: actions/setup-node@v7
         with:
           node-version: "{{ node_version }}"
           registry-url: https://registry.npmjs.org/
+{{#if npm_oidc}}
+      # OIDC Trusted Publishing 需要 npm ≥ 11.5.1
+      - run: npm install -g npm@latest
+      - run: npm publish dist/*.tgz --provenance --access public
+{{#else}}
       - run: npm publish dist/*.tgz --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+{{#endif}}
 {{#endif}}
 
   release:

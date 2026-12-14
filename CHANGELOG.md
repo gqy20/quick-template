@@ -6,6 +6,8 @@
 
 - Python 项目可用 `--with-agent` 生成 Claude Agent SDK 与 LangGraph 示例。Claude 示例支持沙箱、工具调用钩子和审批，`examples/claude_agent_guard.py` 默认离线。
 - `--with-publish` 启用标签发布。Python 和 TypeScript 将同一批构建产物用于注册表上传和 GitHub Release，Go 仅创建 Release。
+- TypeScript 新增 `--npm-oidc`：npm 上传可选 OIDC Trusted Publishing（免 `NPM_TOKEN`），默认仍用 `NPM_TOKEN`。
+- Python 新增 `--pypi-token`：PyPI 上传可选 API Token（twine + `PYPI_API_TOKEN`），默认仍用 OIDC Trusted Publishing。
 - CLI 生成后提示首次安装与自检命令。README 提供可直接交给编码 Agent 的生成指令。
 - Agent 开发指南补充 Runtime 选型、沙箱边界和工具审批示例。前端设计规范补充键盘焦点 Token 和按钮状态示例。
 - 根仓库新增 Dependabot 配置，跟踪 uv 依赖与 GitHub Actions。

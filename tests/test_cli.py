@@ -55,6 +55,16 @@ class TestParseArgs:
         assert build_vars(None, "python", True)["has_frontend"] is False
         assert build_vars(None, "python", True, True)["has_frontend"] is True
 
+    def test_npm_oidc_flags(self):
+        assert parse_args([]).npm_oidc is None
+        assert parse_args(["--npm-oidc"]).npm_oidc is True
+        assert parse_args(["--no-npm-oidc"]).npm_oidc is False
+
+    def test_pypi_token_flags(self):
+        assert parse_args([]).pypi_token is None
+        assert parse_args(["--pypi-token"]).pypi_token is True
+        assert parse_args(["--no-pypi-token"]).pypi_token is False
+
     def test_version_flag(self, capsys):
         from scaffold import __version__
 
@@ -251,3 +261,59 @@ def test_runtime_and_publish_flags_override_data(tmp_path):
     assert not (disabled / ".github/workflows/publish.yml").exists()
     with pytest.raises(ValueError, match="requires Python"):
         main(["--language", "golang", "--with-agent", "--output-dir", str(tmp_path / "invalid")])
+
+
+@pytest.mark.parametrize("oidc", [False, True])
+def test_npm_publish_auth_modes(tmp_path, oidc):
+    output = tmp_path / str(oidc)
+    main(
+        [
+            "--language",
+            "typescript",
+            "--with-publish",
+            *(["--npm-oidc"] if oidc else []),
+            "--output-dir",
+            str(output),
+        ]
+    )
+    content = (output / ".github/workflows/publish.yml").read_text()
+    assert "npm publish dist/*.tgz --provenance --access public" in content
+    assert ("NODE_AUTH_TOKEN" in content) is (not oidc)
+    assert ("npm install -g npm@latest" in content) is oidc
+
+
+def test_npm_oidc_requires_typescript(tmp_path):
+    with pytest.raises(ValueError, match="requires TypeScript"):
+        main(["--language", "python", "--npm-oidc", "--output-dir", str(tmp_path / "invalid")])
+
+
+@pytest.mark.parametrize("token", [False, True])
+def test_pypi_publish_auth_modes(tmp_path, token):
+    output = tmp_path / str(token)
+    main(
+        [
+            "--language",
+            "python",
+            "--with-publish",
+            *(["--pypi-token"] if token else []),
+            "--output-dir",
+            str(output),
+        ]
+    )
+    content = (output / ".github/workflows/publish.yml").read_text()
+    assert ("pypa/gh-action-pypi-publish" in content) is (not token)
+    assert ("uvx twine upload dist/*" in content) is token
+    assert ("PYPI_API_TOKEN" in content) is token
+
+
+def test_pypi_token_requires_python(tmp_path):
+    with pytest.raises(ValueError, match="requires Python"):
+        main(
+            [
+                "--language",
+                "typescript",
+                "--pypi-token",
+                "--output-dir",
+                str(tmp_path / "invalid"),
+            ]
+        )

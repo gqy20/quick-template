@@ -159,11 +159,19 @@ Claude 的 `skills` 使用 SDK 原生精确名称过滤；MCP 使用原生配置
 ## 发布
 
 {{#if language == 'python'}}
+{{#if pypi_token}}
+在 GitHub 的 `pypi` 环境配置 `PYPI_API_TOKEN`（PyPI API Token），上传用户名 `__token__`。
+{{#else}}
 在 PyPI 配置本仓库的 Trusted Publisher，工作流文件为 `publish.yml`、环境为 `pypi`。
+{{#endif}}
 推送与包版本一致的 `vX.Y.Z` 标签后，工作流上传 wheel 和 sdist，再将同一批文件附到 GitHub Release。
 {{#elif language == 'typescript'}}
-在 GitHub 的 `npm` 环境配置可发布此包的 `NPM_TOKEN`，并核对 package.json 的仓库地址。
-推送与包版本一致的 `vX.Y.Z` 标签后，工作流将构建好的 tarball 公开发布到 npm，再附到 GitHub Release。
+{{#if npm_oidc}}
+在 npmjs.com 为本包配置 Trusted Publisher：GitHub 仓库 + 工作流 `publish.yml` + 环境 `npm`，无需 Token。
+{{#else}}
+在 GitHub 的 `npm` 环境配置可发布此包的 `NPM_TOKEN`。
+{{#endif}}
+核对 package.json 的仓库地址。推送与包版本一致的 `vX.Y.Z` 标签后，工作流将构建好的 tarball 公开发布到 npm（含 provenance），再附到 GitHub Release。
 {{#else}}
 推送 `vX.Y.Z` 标签会创建 GitHub Release，并使用提交历史生成版本说明。
 {{#endif}}

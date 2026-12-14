@@ -61,6 +61,8 @@ quick-template --language python --with-frontend --output-dir ./my-web-app
 | 生成前端设计规范 `docs/DESIGN.md` | `--with-frontend` / `--no-frontend` | `has_frontend: false` |
 | 加入 Claude SDK、LangGraph 示例和测试（仅 Python） | `--with-agent` / `--no-agent` | `with_agent: false` |
 | 用版本标签发布到 PyPI、npm 或创建 Go 的 GitHub Release | `--with-publish` / `--no-publish` | `with_publish: false` |
+| npm 发布改用 OIDC Trusted Publishing，免 `NPM_TOKEN`（仅 TypeScript，配合 `--with-publish`） | `--npm-oidc` / `--no-npm-oidc` | `npm_oidc: false` |
+| PyPI 发布改用 API Token（twine），免 OIDC（仅 Python，配合 `--with-publish`） | `--pypi-token` / `--no-pypi-token` | `pypi_token: false` |
 
 `--data-file` 接受 JSON 或 YAML。显式 CLI 参数优先于文件值，省略的字段使用默认值。
 例如，将以下配置保存为 `project.yaml`，执行 `quick-template --data-file project.yaml --output-dir ./my-service`：

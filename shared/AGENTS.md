@@ -132,7 +132,7 @@
 - Claude 与 LangGraph 共享 Prompt、输出模型和日志；不得伪造 MCP/Skills 等价语义。
 - LangGraph State 只保存可 checkpoint 数据；model、logger 和 Schema 放入 context。
 {{#endif}}
-{{#elif language == 'golang'}}- `internal/` 保存私有实现，`pkg/` 只放置真正稳定、可复用的公开能力。
+{{#elif language == 'golang'}}- `internal/` 保存私有实现，`pkg/` 只放稳定、可复用的公开能力。
 - 错误必须保留上下文并由调用方处理，不以日志代替错误返回。
 {{#elif language == 'typescript'}}- 保持 ESM 与严格类型；不得用 `any` 或无说明断言绕过契约。
 - 浏览器与服务端边界显式，禁止把 Secret 打进客户端 bundle。
@@ -221,10 +221,5 @@ pnpm exec vitest run <relevant-tests>
 **审查**优先级：正确性与数据完整性 > 权限与安全 > 公共契约 > 回归风险 >
 可维护性 > 性能与视觉精修。格式问题交给 CI，审查意见说明行为风险与修复路径。
 
-重点标记：
-
-- 未经请求的范围扩大、依赖、权限或外部副作用；用户改动被覆盖或无关文件被格式化。
-- 边界变更缺少 Schema 校验、超时、错误传播、幂等或负向测试。
-- 文档把 Roadmap、Mock 或未验证状态写成当前事实。
-{{#if has_frontend}}- 违反 `docs/DESIGN.md` 的视觉、交互、响应式或无障碍规则；指出对应 Token 或安全路径。
-{{#endif}}
+重点对照「架构与数据不变量」「变更与依赖门禁」「工作区与 Git 安全」各节，
+留意边界变更是否缺负向测试{{#if has_frontend}}；前端违规须指出对应 Token 或安全路径{{#endif}}。

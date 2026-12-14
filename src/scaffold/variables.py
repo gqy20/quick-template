@@ -48,6 +48,8 @@ class ProjectVars(BaseModel):
     has_frontend: bool = False
     with_agent: bool = False
     with_publish: bool = False
+    npm_oidc: bool = False
+    pypi_token: bool = False
     line_length: int = Field(default=88, ge=79, le=120)
     repository_provider: str = "https://github.com"
 
@@ -86,6 +88,10 @@ class ProjectVars(BaseModel):
     def validate_runtime(self) -> "ProjectVars":
         if self.with_agent and self.language != "python":
             raise ValueError("--with-agent requires Python")
+        if self.npm_oidc and self.language != "typescript":
+            raise ValueError("--npm-oidc requires TypeScript")
+        if self.pypi_token and self.language != "python":
+            raise ValueError("--pypi-token requires Python")
         return self
 
     @field_validator("repository_provider")
