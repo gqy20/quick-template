@@ -34,7 +34,7 @@ quick-template --language golang --no-add-api --output-dir ./my-go-app
 # TypeScript + Hono
 quick-template --language typescript --output-dir ./my-ts-app
 
-# 附加前端设计基线（DESIGN.md）
+# 附加前端设计基线（docs/DESIGN.md）
 quick-template --language python --with-frontend --output-dir ./my-web-app
 ```
 
@@ -58,7 +58,7 @@ quick-template --language python --with-frontend --output-dir ./my-web-app
 |---|---|---|
 | 选择语言 | `--language` | `language: python` |
 | HTTP 服务或单次运行的 CLI | `--add-api` / `--no-add-api` | `add_api: true` |
-| 生成前端设计规范 `DESIGN.md` | `--with-frontend` / `--no-frontend` | `has_frontend: false` |
+| 生成前端设计规范 `docs/DESIGN.md` | `--with-frontend` / `--no-frontend` | `has_frontend: false` |
 | 加入 Claude SDK、LangGraph 示例和测试（仅 Python） | `--with-agent` / `--no-agent` | `with_agent: false` |
 | 用版本标签发布到 PyPI、npm 或创建 Go 的 GitHub Release | `--with-publish` / `--no-publish` | `with_publish: false` |
 
@@ -104,11 +104,11 @@ docs/               # GitHub Pages
 ```bash
 uv sync
 uv run quick-template --help
-uv run ruff check src tests test_template.py
+uv run ruff check src tests scripts
 uv run pytest
 
 # 生成单个项目进行调试
-uv run test_template.py python true
+uv run scripts/test_template.py python true
 ```
 
 CI 对生成器运行 Ruff、Mypy 和 pytest，并通过真实 CLI 验证 Python、Go、TypeScript 各自启用和关闭 API 的 6 种组合。

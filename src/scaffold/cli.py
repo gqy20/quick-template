@@ -37,7 +37,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--with-frontend",
         action="store_true",
         default=None,
-        help="generate the frontend design baseline (DESIGN.md)",
+        help="generate the frontend design baseline (docs/DESIGN.md)",
     )
     p.add_argument("--no-frontend", dest="with_frontend", action="store_false", default=None)
     p.add_argument(

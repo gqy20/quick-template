@@ -46,7 +46,7 @@
 ## 事实源与文档路由
 
 - 用户当前可用能力、安装与运行：`README.md`
-{{#if has_frontend}}- 前端视觉与交互契约：`DESIGN.md`
+{{#if has_frontend}}- 前端视觉与交互契约：`docs/DESIGN.md`
 {{#endif}}- 版本变化：`docs/CHANGELOG.md`
 - 产品范围与边界：`docs/PRODUCT.md`
 - 专题文档索引与命名规范：`docs/README.md`
@@ -141,14 +141,14 @@
 
 ## 前端与设计契约
 
-仓库出现用户界面、页面、组件、样式或可视化时，`DESIGN.md` 自动成为
+仓库出现用户界面、页面、组件、样式或可视化时，`docs/DESIGN.md` 自动成为
 前端改动的必读规范，其中已定义语义 Token、组件状态、响应式、无障碍、
 动效、禁止模式和 Design QA 要求。
 
 - 设计先服从产品任务、信息层级和可访问性，再追求装饰。
 - 颜色、字体、间距、圆角、阴影和动效必须来自语义 Token。
 - 不在组件中散写与 Token 重复的静态视觉值。
-- 修改视觉方向、Token 或跨页面组件规则时同步 `DESIGN.md`；逐次截图、
+- 修改视觉方向、Token 或跨页面组件规则时同步 `docs/DESIGN.md`；逐次截图、
   差异与发现写入 `docs/` 下对应专题的独立文档，不得污染稳定规范。
 {{#endif}}
 
@@ -226,5 +226,5 @@ pnpm exec vitest run <relevant-tests>
 - 未经请求的范围扩大、依赖、权限或外部副作用；用户改动被覆盖或无关文件被格式化。
 - 边界变更缺少 Schema 校验、超时、错误传播、幂等或负向测试。
 - 文档把 Roadmap、Mock 或未验证状态写成当前事实。
-{{#if has_frontend}}- 违反 `DESIGN.md` 的视觉、交互、响应式或无障碍规则；指出对应 Token 或安全路径。
+{{#if has_frontend}}- 违反 `docs/DESIGN.md` 的视觉、交互、响应式或无障碍规则；指出对应 Token 或安全路径。
 {{#endif}}

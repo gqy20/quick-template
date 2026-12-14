@@ -153,7 +153,7 @@ def test_cli_config_precedence(tmp_path, override):
     flags = ["--language", "python", "--add-api", "--no-frontend"] if override else []
     main(["--data-file", str(config), "--output-dir", str(output), *flags])
     assert (output / "package.json").exists() == (not override)
-    assert (output / "DESIGN.md").exists() == (not override)
+    assert (output / "docs" / "DESIGN.md").exists() == (not override)
     assert (output / "src/my_project/api.py").exists() == override
     assert not (output / "src/api/router.ts").exists()
 

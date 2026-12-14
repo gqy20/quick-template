@@ -12,6 +12,7 @@
 
 ### Changed
 
+- 生成项目的 `DESIGN.md` 移入 `docs/`，与 `CHANGELOG.md`、`PRODUCT.md` 同属按需文档，`AGENTS.md` 路由同步指向 `docs/DESIGN.md`；本仓库文档站设计契约也移到 `docs/DESIGN.md`。
 - 语言模板实现 Make 目标，本地和 CI 调用相同的工程命令。Go 的 `make check` 需要 golangci-lint v2.15.0，`make install` 通过 `go mod tidy` 生成依赖校验文件。
 - Python 普通项目使用基础依赖；启用 Agent 时，类型检查包含两套 Runtime 的 extras。
 - TypeScript 的 `make run` 在 API 项目启动 Hono 服务（默认端口 3000），在 CLI 项目输出后退出。

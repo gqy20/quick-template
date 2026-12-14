@@ -7,6 +7,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -15,19 +18,21 @@ jobs:
   generator:
     name: 生成器检查与单元测试
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.3.3
         with:
           python-version: "3.13"
-      - run: uv run ruff check src tests test_template.py
-      - run: uv run ruff format --check src tests test_template.py
+      - run: uv run ruff check src tests scripts
+      - run: uv run ruff format --check src tests scripts
       - run: uv run mypy src/scaffold
       - run: uv run pytest
 
   workflow-lint:
     name: Workflow 静态检查
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: 检出代码
         uses: actions/checkout@v7
@@ -41,6 +46,7 @@ jobs:
   package-smoke:
     name: Wheel 安装冒烟测试
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: 检出代码
         uses: actions/checkout@v7
@@ -71,13 +77,14 @@ jobs:
           test -f "$PKG/__init__.py"
           test -f "$OUT/examples/langgraph_review.py"
           test -f "$OUT/examples/claude_agent_guard.py"
-          test -f "$OUT/DESIGN.md"
+          test -f "$OUT/docs/DESIGN.md"
           test -f "$OUT/docs/README.md"
           test ! -f "$OUT/.template.yml"
 
   test-template:
     needs: package-smoke
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -159,7 +166,7 @@ jobs:
       - name: 使用 quick-template CLI 生成项目
         id: generate
         run: |
-          OUTPUT=$(uv run test_template.py "${{ matrix.language }}" "${{ matrix.with-api }}" "${{ matrix.with-frontend }}" "${{ matrix['python-version'] || '3.13' }}" "${{ matrix.agent || false }}" "${{ matrix.publish || false }}")
+          OUTPUT=$(uv run scripts/test_template.py "${{ matrix.language }}" "${{ matrix.with-api }}" "${{ matrix.with-frontend }}" "${{ matrix['python-version'] || '3.13' }}" "${{ matrix.agent || false }}" "${{ matrix.publish || false }}")
           echo "$OUTPUT"
           DST_DIR=$(echo "$OUTPUT" | grep "^OK:" | cut -d: -f2-)
           echo "dst_dir=$DST_DIR" >> "$GITHUB_OUTPUT"
@@ -206,11 +213,11 @@ jobs:
           test ! -f "$D/.template.yml"
           # DESIGN.md 与 --with-frontend 一致
           if [ "${{ matrix.with-frontend }}" = "true" ]; then
-            test -f "$D/DESIGN.md"
-            grep -q "DESIGN.md" "$D/AGENTS.md"
+            test -f "$D/docs/DESIGN.md"
+            grep -q "docs/DESIGN.md" "$D/AGENTS.md"
           else
-            test ! -f "$D/DESIGN.md"
-            if grep -q "DESIGN.md" "$D/AGENTS.md"; then
+            test ! -f "$D/docs/DESIGN.md"
+            if grep -q "docs/DESIGN.md" "$D/AGENTS.md"; then
               echo "AGENTS.md 不应引用 DESIGN.md"
               exit 1
             fi
@@ -220,6 +227,17 @@ jobs:
             echo "生成结果残留模板标记"
             exit 1
           fi
+
+      - name: 安装 actionlint
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -sSfL "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/bin" actionlint
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Lint 生成 workflow
+        working-directory: ${{ steps.generate.outputs.dst_dir }}
+        run: actionlint -color .github/workflows/*.yml
 
       - name: 安装项目
         working-directory: ${{ steps.generate.outputs.dst_dir }}
