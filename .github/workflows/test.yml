@@ -7,6 +7,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -15,6 +18,7 @@ jobs:
   generator:
     name: 生成器检查与单元测试
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.3.3
@@ -28,6 +32,7 @@ jobs:
   workflow-lint:
     name: Workflow 静态检查
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: 检出代码
         uses: actions/checkout@v7
@@ -41,6 +46,7 @@ jobs:
   package-smoke:
     name: Wheel 安装冒烟测试
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: 检出代码
         uses: actions/checkout@v7
@@ -78,6 +84,7 @@ jobs:
   test-template:
     needs: package-smoke
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -220,6 +227,17 @@ jobs:
             echo "生成结果残留模板标记"
             exit 1
           fi
+
+      - name: 安装 actionlint
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -sSfL "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/bin" actionlint
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Lint 生成 workflow
+        working-directory: ${{ steps.generate.outputs.dst_dir }}
+        run: actionlint -color .github/workflows/*.yml
 
       - name: 安装项目
         working-directory: ${{ steps.generate.outputs.dst_dir }}
