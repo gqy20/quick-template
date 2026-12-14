@@ -51,7 +51,7 @@ class AgentEventLogger:
 
     def __init__(
         self,
-        path: Path | str = "logs/agent.jsonl",
+        path: Path | str = "logs/agent/events.jsonl",
         level: int = logging.INFO,
         run_id: str | None = None,
         max_bytes: int = 10 * 1024 * 1024,
@@ -138,6 +138,7 @@ class AgentEventLogger:
         name = type(message).__name__
         if (
             name == "SystemMessage"
+            or name == "HookEventMessage"
             or name.endswith("Message")
             and hasattr(message, "subtype")
         ):

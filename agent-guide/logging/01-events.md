@@ -35,9 +35,13 @@ Claude Agent SDK 路径：
 | `run_started` | 一次查询开始，带 Prompt 元数据和变量名 |
 | `run_configured` | 配置生效（工具、权限、MCP 来源、状态模式） |
 | `run_failed` | 查询失败，带 `error_type` 和脱敏后的错误摘要 |
-| `tool_call_started` / `tool_call_completed` | 工具调用边界 |
+| `sdk_initialized` | SDK 初始化，列出工具 / MCP / Skills / 插件名 |
+| `assistant_message` | 模型消息元数据（model、stop_reason、用量） |
+| `tool_use` / `tool_result` | 工具调用与结果，只记键名 / 字符数 / 耗时 |
+| `run_finished` | 查询结束，带耗时、轮次、费用、用量 |
 | `rate_limit` | 触发限流 |
-| `system_event` | SDK 系统事件，只保留安全字段 |
+| `system_event` / `hook_event` | SDK 系统与钩子事件，只保留安全字段 |
+| `sdk_stderr` | SDK stderr 回调，脱敏并截断 |
 
 LangGraph 路径：
 
@@ -45,7 +49,7 @@ LangGraph 路径：
 |---|---|
 | `graph_started` / `graph_resumed` | 图开始或从检查点恢复 |
 | `graph_interrupted` | 图暂停，带中断数量 |
-| `tool_call_started` / `tool_call_completed` / `tool_call_failed` | 工具审计 |
+| `tool_call_started` / `tool_call_finished` / `tool_call_failed` | 工具审计 |
 | `tool_call_interrupted` | 工具内触发 `interrupt()` |
 
 事件名稳定，动态数据放字段里 —— 便于按事件名过滤。
@@ -73,7 +77,7 @@ LangGraph 路径：
 |---|---|
 | `run_id` | 一次查询 |
 | `thread_id` | LangGraph 的一次会话（可跨多次 run） |
-| `tool_call_id` | 一次工具调用 |
+| `tool_use_id`（Claude）/ `tool_call_id`（LangGraph） | 一次工具调用 |
 | `prompt_id` + `prompt_version` | 用的是哪份 Prompt |
 | `definition_sha256` | Prompt 文件的实际内容摘要 |
 

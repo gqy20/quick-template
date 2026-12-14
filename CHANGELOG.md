@@ -19,6 +19,7 @@
 - Python 普通项目使用基础依赖；启用 Agent 时，类型检查包含两套 Runtime 的 extras。
 - TypeScript 的 `make run` 在 API 项目启动 Hono 服务（默认端口 3000），在 CLI 项目输出后退出。
 - CI 通过真实 CLI 生成项目，检查首次安装、类型声明、HTTP 健康端点和 wheel 模板资源。最低版本任务在 Python 3.11 上运行测试并断言解释器版本。
+- Agent 依赖升级：`claude-agent-sdk` 0.2.176→0.2.193、`langgraph` 1.2.19→1.3.3、`langchain-anthropic` 1.7.7→1.9.1；`langchain-mcp-adapters` 保持 0.3.2。
 
 ### Fixed
 
@@ -27,6 +28,7 @@
 - Python 自动包名避开关键字；显式非法导入名会报错。Go 从仓库 URL 派生模块路径，支持多级命名空间。
 - Python 新项目可在 Git 初始化前安装依赖并执行自检。依赖安装可重复执行，克隆后的 hook 安装命令同时启用 pre-commit 与 commit-msg。
 - 生成结果扫描可检出未替换的模板标记，同时保留 GitHub Actions 表达式。
+- Agent 事件日志默认路径对齐 config（`logs/agent/events.jsonl`）；修复无 `subtype` 的 `HookEventMessage` 不产生 `hook_event` 的问题；事件指南更正 Claude / LangGraph 事件名与关联字段。
 
 ## [0.4.0] - 2026-11-01
 

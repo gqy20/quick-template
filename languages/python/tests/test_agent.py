@@ -368,6 +368,28 @@ class TestAgentEventLogger:
         assert "sk-ant-secret" not in text
         assert "[REDACTED]" in text
 
+    def test_redact_text_masks_bearer_and_key_patterns(self):
+        from {{ package_name }}.agent_log import redact_text
+
+        assert "abc123" not in redact_text("Authorization: Bearer abc123")
+        assert "sk-live-key" not in redact_text("api_key=sk-live-key")
+        assert "[REDACTED]" in redact_text("api_key=sk-live-key")
+        assert "p@ss" not in redact_text("password=p@ss")
+
+    def test_hook_event_emitted_without_subtype(self, tmp_path):
+        from {{ package_name }}.agent_log import AgentEventLogger
+
+        class HookEventMessage:
+            hook_event_name = "PreToolUse"
+
+        path = tmp_path / "agent.jsonl"
+        events = AgentEventLogger(path=path)
+        events.observe(HookEventMessage())
+
+        record = json.loads(path.read_text().splitlines()[0])
+        assert record["event"] == "hook_event"
+        assert record["hook_event"] == "PreToolUse"
+
 
 class TestPredefinedSchemas:
     """预定义 Schema 工厂。"""
