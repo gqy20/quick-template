@@ -20,8 +20,8 @@ jobs:
       - uses: astral-sh/setup-uv@v10.3.3
         with:
           python-version: "3.13"
-      - run: uv run ruff check src tests test_template.py
-      - run: uv run ruff format --check src tests test_template.py
+      - run: uv run ruff check src tests scripts
+      - run: uv run ruff format --check src tests scripts
       - run: uv run mypy src/scaffold
       - run: uv run pytest
 
@@ -71,7 +71,7 @@ jobs:
           test -f "$PKG/__init__.py"
           test -f "$OUT/examples/langgraph_review.py"
           test -f "$OUT/examples/claude_agent_guard.py"
-          test -f "$OUT/DESIGN.md"
+          test -f "$OUT/docs/DESIGN.md"
           test -f "$OUT/docs/README.md"
           test ! -f "$OUT/.template.yml"
 
@@ -159,7 +159,7 @@ jobs:
       - name: 使用 quick-template CLI 生成项目
         id: generate
         run: |
-          OUTPUT=$(uv run test_template.py "${{ matrix.language }}" "${{ matrix.with-api }}" "${{ matrix.with-frontend }}" "${{ matrix['python-version'] || '3.13' }}" "${{ matrix.agent || false }}" "${{ matrix.publish || false }}")
+          OUTPUT=$(uv run scripts/test_template.py "${{ matrix.language }}" "${{ matrix.with-api }}" "${{ matrix.with-frontend }}" "${{ matrix['python-version'] || '3.13' }}" "${{ matrix.agent || false }}" "${{ matrix.publish || false }}")
           echo "$OUTPUT"
           DST_DIR=$(echo "$OUTPUT" | grep "^OK:" | cut -d: -f2-)
           echo "dst_dir=$DST_DIR" >> "$GITHUB_OUTPUT"
@@ -206,11 +206,11 @@ jobs:
           test ! -f "$D/.template.yml"
           # DESIGN.md 与 --with-frontend 一致
           if [ "${{ matrix.with-frontend }}" = "true" ]; then
-            test -f "$D/DESIGN.md"
-            grep -q "DESIGN.md" "$D/AGENTS.md"
+            test -f "$D/docs/DESIGN.md"
+            grep -q "docs/DESIGN.md" "$D/AGENTS.md"
           else
-            test ! -f "$D/DESIGN.md"
-            if grep -q "DESIGN.md" "$D/AGENTS.md"; then
+            test ! -f "$D/docs/DESIGN.md"
+            if grep -q "docs/DESIGN.md" "$D/AGENTS.md"; then
               echo "AGENTS.md 不应引用 DESIGN.md"
               exit 1
             fi

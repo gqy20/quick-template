@@ -27,7 +27,7 @@
 
 - wheel 必须包含全部模板资源；缺资源属于发布阻断。
 - Python、Go、TypeScript 的 API / 非 API 六种组合都是受支持契约。
-  `--with-frontend` 是附加维度，只决定是否生成 `DESIGN.md` 及其引用。
+  `--with-frontend` 是附加维度，只决定是否生成 `docs/DESIGN.md` 及其引用。
 - `--with-agent` 仅对 Python 开启两套运行时示例；`--with-publish` 开启标签发布。二者默认关闭。
 - 语言模板默认包管理器：Python 用 uv，TypeScript 用 pnpm。模板、CI 和文档
   必须保持一致。
@@ -48,13 +48,13 @@
 - 生成项目 Agent 契约：`shared/AGENTS.md`
 - 生成项目专题文档规范：`shared/docs/README.md`
 - 智能体开发指南（Claude Agent SDK / LangGraph）：`agent-guide/`
-- 前端设计基线：`shared/DESIGN.md`
+- 前端设计基线：`shared/docs/DESIGN.md`
 - Python Agent 运行时：`languages/python/src/{{package_name}}/agent.py`、
   `langgraph_agent.py`、`langgraph_tools.py`、`agent_log.py`
 - Python Agent 配置：`languages/python/config/agent.yaml`、`config/prompts/`、
   `config/runtimes/langgraph.yaml`
 - MCP / Skills 配置：`languages/python/.mcp.json`、`.claude/skills/`
-- 文档站实现：`docs/`（Pages 发布目录，只放站点产物；内部证据不入其中）
+- 文档站实现：`docs/`（Pages 发布目录，放站点文件与设计契约；内部证据不入其中）
 - 模板引擎契约：`src/scaffold/` 与 `tests/`
 - 生成项目的工程命令：`shared/Makefile` 提供目标，`languages/*/scripts/language.mk` 实现语言命令。
 - 线上真实门禁：`.github/workflows/test.yml`
@@ -144,8 +144,8 @@
 基础命令：
 
 ```bash
-uv run ruff check src tests test_template.py
-uv run ruff format --check src tests test_template.py
+uv run ruff check src tests scripts
+uv run ruff format --check src tests scripts
 uv run mypy src/scaffold
 uv run pytest
 ```
@@ -180,8 +180,8 @@ Go `go build ./... && go test ./...`。
 - README 只描述当前可用能力，不把计划写成事实。
 - 公共行为或兼容边界变化同步 CHANGELOG。
 - 架构理由、设计规范和 QA 证据各自维护，不互相冒充。
-- 修改前端页面或组件前必须读取 `DESIGN.md`。
-- 稳定视觉规则更新 `DESIGN.md`；截图、对照、发现和修复记录作为仓库根的
+- 修改前端页面或组件前必须读取 `docs/DESIGN.md`。
+- 稳定视觉规则更新 `docs/DESIGN.md`；截图、对照、发现和修复记录作为仓库根的
   独立文档存放，不追加到稳定规范。
 
 ## 交付与审查
@@ -200,4 +200,4 @@ wheel、CI、文档或设计契约在受影响时已同步；用户已有修改�
 - 显式用户配置被派生默认值覆盖。
 - 文档把 Proposed、示例或未验证能力写成当前事实。
 - 未经授权的外部写入、发布、Secret 处理或破坏性文件操作。
-- 前端改动违反 `DESIGN.md` 的具体规则；指出对应 Token 或安全路径。
+- 前端改动违反 `docs/DESIGN.md` 的具体规则；指出对应 Token 或安全路径。

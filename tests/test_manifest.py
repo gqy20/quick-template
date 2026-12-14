@@ -12,15 +12,15 @@ VARS = {"add_api": True, "has_frontend": True, "package_name": "demo"}
 
 def test_manifest_render_paths_and_conditions(tmp_path):
     (tmp_path / MANIFEST_NAME).write_text(
-        "files:\n  'src/{{ package_name }}/api.py': add_api\n  DESIGN.md: has_frontend\n"
+        "files:\n  'src/{{ package_name }}/api.py': add_api\n  docs/DESIGN.md: has_frontend\n"
     )
 
     assert load_manifest(tmp_path, VARS) == {
         "src/demo/api.py": True,
-        "DESIGN.md": True,
+        "docs/DESIGN.md": True,
     }
     off = load_manifest(tmp_path, {**VARS, "add_api": False, "has_frontend": False})
-    assert off == {"src/demo/api.py": False, "DESIGN.md": False}
+    assert off == {"src/demo/api.py": False, "docs/DESIGN.md": False}
 
 
 def test_manifest_absent_means_no_conditions(tmp_path):
@@ -79,4 +79,4 @@ def test_every_template_manifest_matches_conditional_files():
             assert path, manifest
             assert path not in manifest_files, f"重复声明: {path}"
             manifest_files.add(path)
-    assert "DESIGN.md" in manifest_files
+    assert "docs/DESIGN.md" in manifest_files

@@ -24,7 +24,7 @@ def load_manifest(src: Path, vars_dict: dict) -> dict[str, bool]:
     清单格式：
 
         files:
-          DESIGN.md: has_frontend
+          docs/DESIGN.md: has_frontend
           "src/{{package_name}}/api.py": add_api
 
     路径支持模板变量，值是与模板语法一致的条件表达式。未列出的文件始终生成。

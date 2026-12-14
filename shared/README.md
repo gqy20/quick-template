@@ -143,10 +143,10 @@ Claude 的 `skills` 使用 SDK 原生精确名称过滤；MCP 使用原生配置
 ├── tsconfig.json
 {{#endif}}
 ├── docs/                # 专题文档：产品边界、版本变化、专题索引
-├── Makefile
+{{#if has_frontend}}│   └── DESIGN.md      # 前端视觉与交互契约
+{{#endif}}├── Makefile
 ├── AGENTS.md
-{{#if has_frontend}}├── DESIGN.md
-{{#endif}}└── README.md
+└── README.md
 ```
 
 ## 代码规范

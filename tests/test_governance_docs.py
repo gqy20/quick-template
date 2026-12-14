@@ -71,7 +71,7 @@ def test_validation_ladder_numbering_is_contiguous(tmp_path, has_frontend):
 
 def test_generated_design_contract_has_semantic_sections(tmp_path):
     output = generate_template(tmp_path, "typescript", True, has_frontend=True)
-    content = (output / "DESIGN.md").read_text()
+    content = (output / "docs" / "DESIGN.md").read_text()
 
     assert "# Design System: Test Project" in content
     assert "## 1. 设计北极星" in content
@@ -104,13 +104,14 @@ def test_generated_docs_follow_directory_convention(tmp_path):
     output = generate_template(tmp_path, "typescript", True, has_frontend=True)
 
     assert (output / "AGENTS.md").is_file()
-    assert (output / "DESIGN.md").is_file()
     assert (output / "README.md").is_file()
+    assert not (output / "DESIGN.md").exists()
 
     docs = output / "docs"
     assert (docs / "README.md").is_file()
     assert (docs / "CHANGELOG.md").is_file()
     assert (docs / "PRODUCT.md").is_file()
+    assert (docs / "DESIGN.md").is_file()
 
     # CHANGELOG 与 PRODUCT 按需查阅，不占根目录
     assert not (output / "CHANGELOG.md").exists()
@@ -131,14 +132,14 @@ def test_generated_docs_follow_directory_convention(tmp_path):
 def test_design_baseline_only_with_frontend(tmp_path, language):
     """没有前端时不生成 DESIGN.md，也不在契约里引用它。"""
     without = generate_template(tmp_path / "off", language, True, has_frontend=False)
-    assert not (without / "DESIGN.md").exists()
+    assert not (without / "docs" / "DESIGN.md").exists()
     for name in ("AGENTS.md", "README.md"):
         assert "DESIGN.md" not in (without / name).read_text(), name
     assert "DESIGN.md" not in (without / "docs" / "README.md").read_text()
 
     with_ui = generate_template(tmp_path / "on", language, True, has_frontend=True)
-    assert (with_ui / "DESIGN.md").is_file()
-    assert "DESIGN.md" in (with_ui / "AGENTS.md").read_text()
+    assert (with_ui / "docs" / "DESIGN.md").is_file()
+    assert "docs/DESIGN.md" in (with_ui / "AGENTS.md").read_text()
 
 
 def test_generated_docs_have_no_design_qa_special_path(tmp_path):
