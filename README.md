@@ -117,7 +117,9 @@ CI 对生成器运行 Ruff、Mypy 和 pytest，并通过真实 CLI 验证 Python
 
 ## Python Agent Runtimes
 
-生成 Python 项目时加 `--with-agent`，普通启动与测试默认离线。两套运行时的选型、配置及调用示例见 [Agent 开发指南](agent-guide/)。
+生成 Python 项目时加 `--with-agent`，普通启动与测试默认离线。
+约定：Prompt 用带版本的 YAML（`config/prompts/`），结构化输出用 Pydantic 模型（校验失败即抛错，不降级自由文本），两套 Runtime 共享 Prompt、输出模型与日志。
+选型、配置与调用示例见 [Agent 开发指南](agent-guide/)。
 
 ## 当前边界
 
