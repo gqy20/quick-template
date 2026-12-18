@@ -51,8 +51,7 @@
             <h1 id="hero-title">quick-template</h1>
             <p class="hero-lead">把项目约定变成可验证的生成结果</p>
             <p class="hero-detail">
-              一套 CLI 组合语言模板与共享工程契约，生成后即可安装依赖、运行检查，
-              并由开发者或编码 Agent 接管。
+              一条命令组合语言模板与共享契约，生成即可安装、检查，由人或 Agent 接管。
             </p>
 
             <div class="install-block" id="install">
@@ -86,7 +85,6 @@
 
           <div class="baseline-map" id="baseline" aria-labelledby="baseline-title">
             <div class="map-heading">
-              <p class="section-kicker">生成关系</p>
               <h2 id="baseline-title">一条可追溯的工程基线</h2>
             </div>
             <ol class="baseline-flow">
@@ -107,10 +105,7 @@
                 <div><h3>CI 验证</h3><p>lint · typecheck · test · build</p></div>
               </li>
             </ol>
-            <p class="verified-note">
-              <strong>Verified baseline</strong>
-              <span>六种语言 / API 组合使用同一套门禁。</span>
-            </p>
+            <p class="verified-note">六种语言 / API 组合，同一套 CI 门禁。</p>
           </div>
         </div>
       </section>
@@ -118,12 +113,8 @@
       <section class="section section-bordered" id="evidence" aria-labelledby="evidence-title">
         <div class="page-shell evidence-grid">
           <div class="section-intro">
-            <p class="section-kicker">生成结果的证据</p>
             <h2 id="evidence-title">不是文件堆，而是可运行的项目</h2>
-            <p>
-              生成器、模板资源、语言工具链和 wheel 安装路径都进入持续集成，
-              文档只描述已经通过验证的能力。
-            </p>
+            <p>生成结果直接进入 CI，逐项跑 lint、类型、测试与构建。</p>
             <ul class="evidence-list">
               <li><strong>六种组合</strong><span>三种语言分别验证 API 开启与关闭</span></li>
               <li><strong>条件完整</strong><span>关闭能力后不残留文件、import 或 workflow</span></li>
@@ -143,14 +134,13 @@
 Project generated: my-python-app
 
 <span class="terminal-prompt">$</span> cd my-python-app
-<span class="terminal-prompt">$</span> make all
-
-check      <span class="terminal-ok">passed</span>
-typecheck  <span class="terminal-ok">passed</span>
-test       <span class="terminal-ok">passed</span></code></pre>
-            <p class="terminal-caption">
-              示例展示标准验证路径；实际命令由生成项目中的 Makefile 定义。
-            </p>
+<span class="terminal-prompt">$</span> make all</code></pre>
+            <ul class="term-checks" aria-label="门禁结果">
+              <li class="term-result"><span>check</span><span class="terminal-ok">passed</span></li>
+              <li class="term-result"><span>typecheck</span><span class="terminal-ok">passed</span></li>
+              <li class="term-result"><span>test</span><span class="terminal-ok">passed</span></li>
+            </ul>
+            <p class="terminal-caption">命令由生成项目的 Makefile 定义。</p>
           </div>
         </div>
       </section>
@@ -158,54 +148,38 @@ test       <span class="terminal-ok">passed</span></code></pre>
       <section class="section" id="governance" aria-labelledby="governance-title">
         <div class="page-shell governance-grid">
           <div class="section-intro compact-intro">
-            <p class="section-kicker">工程基线即治理</p>
             <h2 id="governance-title">规则随代码进入仓库</h2>
-            <p>
-              约定不是外部 Wiki。它们与生成项目一起版本化，并由 Agent 和开发者共同遵守。
-            </p>
+            <p>契约与项目一起版本化，人和 Agent 共同遵守。</p>
           </div>
 
           <div class="contract-list">
             <article class="contract-row">
               <div class="contract-name">
                 <span class="file-label">AGENTS.md</span>
-                <h3>面向开发者和编码 Agent 的执行契约</h3>
+                <h3>执行契约</h3>
               </div>
-              <p>定义事实源、授权边界、架构不变量、验证阶梯与完成标准。</p>
-              <blockquote>先确定交付物、范围、非目标、验证和停止条件。</blockquote>
+              <p>事实源、授权边界、架构不变量、验证阶梯与完成标准。</p>
             </article>
             <article class="contract-row">
               <div class="contract-name">
                 <span class="file-label">DESIGN.md</span>
-                <h3>面向产品界面的稳定设计契约</h3>
+                <h3>设计契约</h3>
               </div>
-              <p>固定语义 Token、信息顺序、响应式、无障碍和 Design QA 门禁。</p>
-              <blockquote>上下文、当前状态、依据、可执行动作、详细历史。</blockquote>
+              <p>语义 Token、信息顺序、响应式、无障碍与 Design QA 门禁。</p>
             </article>
           </div>
-
-          <ul class="governance-proof" aria-label="治理特征">
-            <li>仓库内版本化</li>
-            <li>人和 Agent 共用</li>
-            <li>变更可审计</li>
-            <li>规则可验证</li>
-          </ul>
         </div>
       </section>
 
       <section class="section section-muted" id="agents" aria-labelledby="agents-title">
         <div class="page-shell">
           <div class="section-intro agent-intro">
-            <p class="section-kicker">Python 可选能力</p>
-            <h2 id="agents-title">两种原生 Agent Runtime，共享一套工程协议</h2>
-            <p>
-              Prompt、结构化输出和审计日志保持中立；状态、工具和控制流遵循各自框架的原生语义。
-            </p>
+            <h2 id="agents-title">两种原生 Runtime，一套共享协议</h2>
+            <p>仅 Python。Prompt、输出模型与日志共享；状态、工具、控制流走各自框架原生语义。</p>
           </div>
 
           <div class="runtime-layout">
             <article class="runtime-panel runtime-claude">
-              <p class="runtime-label">Runtime A</p>
               <h3>Claude Agent SDK</h3>
               <ul>
                 <li>原生 Agent loop 与消息类型</li>
@@ -215,7 +189,6 @@ test       <span class="terminal-ok">passed</span></code></pre>
               </ul>
             </article>
             <article class="runtime-shared">
-              <p class="runtime-label">Shared contract</p>
               <h3>共享协议</h3>
               <dl>
                 <div><dt>Prompt YAML</dt><dd>版本与变量契约</dd></div>
@@ -224,7 +197,6 @@ test       <span class="terminal-ok">passed</span></code></pre>
               </dl>
             </article>
             <article class="runtime-panel runtime-langgraph">
-              <p class="runtime-label">Runtime B</p>
               <h3>LangGraph</h3>
               <ul>
                 <li>显式 StateGraph 与条件路由</li>
@@ -240,9 +212,8 @@ test       <span class="terminal-ok">passed</span></code></pre>
       <section class="section" id="languages" aria-labelledby="languages-title">
         <div class="page-shell language-grid">
           <div class="section-intro compact-intro">
-            <p class="section-kicker">语言模板矩阵</p>
             <h2 id="languages-title">相同基线，不同原生工具链</h2>
-            <p>API 是可选项；关闭时，相关文件和依赖不会进入生成结果。</p>
+            <p>API 可选；关闭时相关文件与依赖不进入生成结果。</p>
           </div>
 
           <div class="table-scroll" tabindex="0" aria-label="语言能力矩阵，可横向滚动">
@@ -270,8 +241,7 @@ test       <span class="terminal-ok">passed</span></code></pre>
       <section class="quick-start" id="quick-start" aria-labelledby="quick-start-title">
         <div class="page-shell">
           <div class="quick-start-heading">
-            <h2 id="quick-start-title">从基线出发，立即生成并验证</h2>
-            <p>三步得到一个可以继续开发的真实仓库。</p>
+            <h2 id="quick-start-title">三步生成并验证</h2>
           </div>
           <ol class="start-steps">
             <li>
@@ -282,7 +252,14 @@ test       <span class="terminal-ok">passed</span></code></pre>
             <li>
               <span class="step-number">2</span>
               <div><h3>生成</h3><p>选择语言和输出目录</p></div>
-              <code>quick-template --language python --output-dir ./my-app</code>
+              <div class="lang-switch" role="group" aria-label="选择生成语言">
+                <button class="lang-pill" type="button" data-lang="python" aria-pressed="true">Python</button>
+                <button class="lang-pill" type="button" data-lang="golang" aria-pressed="false">Go</button>
+                <button class="lang-pill" type="button" data-lang="typescript" aria-pressed="false">TypeScript</button>
+              </div>
+              <code class="gen-command is-active" data-lang="python">quick-template --language python --output-dir ./my-app</code>
+              <code class="gen-command" data-lang="golang">quick-template --language golang --output-dir ./my-app</code>
+              <code class="gen-command" data-lang="typescript">quick-template --language typescript --output-dir ./my-app</code>
             </li>
             <li>
               <span class="step-number">3</span>

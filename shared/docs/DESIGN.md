@@ -23,6 +23,7 @@ colors:
   danger: "#B42318"
 typography:
   sans: "Geist, Noto Sans SC Variable, PingFang SC, Microsoft YaHei, system-ui, sans-serif"
+  display: "Georgia, 'Times New Roman', 'Noto Serif SC', serif"
   mono: "Geist Mono, JetBrains Mono, SFMono-Regular, Consolas, monospace"
 spacing:
   unit: "4px"
@@ -103,8 +104,10 @@ primitive value → semantic token → component role → state
 
 ## 3. 字体与内容层级
 
-界面与正文用 Geist + Noto Sans SC，代码、ID、数值用 Geist Mono 或
-JetBrains Mono。不用装饰性衬线，不为“高级感”混用字体家族。
+界面与正文用 Geist + Noto Sans SC；代码、ID、命令和表格数值用 Geist Mono 或
+JetBrains Mono；页面级结论、品牌词标和显示级大数字可用衬线显示字体
+（Georgia 等系统衬线，零加载）。衬线只承担这些显示角色，正文与中文标题仍用
+无衬线；不引入第四种家族，也不为”高级感”叠加装饰字体。
 
 | 层级 | 尺寸 | 用途 |
 |---|---|---|

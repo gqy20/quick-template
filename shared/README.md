@@ -1,8 +1,20 @@
 # {{ project_name }}
 
-{{ description }}
+> {{ description }}
 
-[源码仓库]({{ repository_provider }}/{{ repository_username }}/{{ project_slug }})
+{{#if repository_provider == 'https://github.com'}}
+[![CI](https://img.shields.io/github/actions/workflow/status/{{ repository_username }}/{{ project_slug }}/ci.yml?branch=main&label=CI)]({{ repository_provider }}/{{ repository_username }}/{{ project_slug }}/actions/workflows/ci.yml)
+{{#endif}}
+{{#if language == 'python'}}
+[![Python](https://img.shields.io/badge/python-{{ python_version }}+-blue.svg)]({{ repository_provider }}/{{ repository_username }}/{{ project_slug }})
+{{#elif language == 'golang'}}
+[![Go](https://img.shields.io/badge/go-{{ go_version }}+-blue.svg)]({{ repository_provider }}/{{ repository_username }}/{{ project_slug }})
+{{#elif language == 'typescript'}}
+[![Node](https://img.shields.io/badge/node-{{ node_version }}+-blue.svg)]({{ repository_provider }}/{{ repository_username }}/{{ project_slug }})
+{{#endif}}
+[![License](https://img.shields.io/badge/license-{{ license }}-blue.svg)](LICENSE)
+
+[源码仓库]({{ repository_provider }}/{{ repository_username }}/{{ project_slug }}) · [文档索引](docs/README.md) · [CHANGELOG](docs/CHANGELOG.md)
 
 ## 快速开始
 
