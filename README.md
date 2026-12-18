@@ -1,6 +1,19 @@
+<div align="center">
+
+<img src="docs/logo.svg" width="120" alt="quick-template logo">
+
 # quick-template
 
-用 `quick-template` 生成 Python、Go 和 TypeScript 项目。
+[![CI](https://img.shields.io/github/actions/workflow/status/gqy20/quick-template/test.yml?branch=main&label=CI)](https://github.com/gqy20/quick-template/actions/workflows/test.yml)
+[![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://github.com/gqy20/quick-template)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+
+> 可验证的多语言工程基线：一条命令生成 Python / Go / TypeScript 项目，契约与门禁开箱即用。
+
+[文档站](https://home.gqy20.top/quick-template/) · [Agent 开发指南](agent-guide/) · [CHANGELOG](CHANGELOG.md)
+
+</div>
 
 ## 能力
 
@@ -127,6 +140,6 @@ CI 对生成器运行 Ruff、Mypy 和 pytest，并通过真实 CLI 验证 Python
 - 写入前检查共享与语言模板的目标路径，指向输出目录外的符号链接会使生成失败。
 - `--force` 只覆盖同名文件。要查看另一种变体的完整输出，请生成到新目录。
 
-## License
+## 许可证
 
 [MIT](LICENSE)
